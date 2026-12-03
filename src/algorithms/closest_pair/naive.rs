@@ -1,7 +1,7 @@
 use crate::data::Point;
 use crate::{Error, PolygonScalar};
 
-pub fn closest_pair<T>(pts: Vec<Point<T>>) -> Result<(Point<T>, Point<T>), Error>
+pub fn closest_pair<T>(pts: &[Point<T>]) -> Result<(Point<T>, Point<T>), Error>
 where
   T: PolygonScalar,
 {
@@ -32,7 +32,7 @@ mod tests {
   #[test]
   fn one_point() {
     let pts = vec![Point::new([12., 12.])];
-    assert!(closest_pair(pts).is_err());
+    assert!(closest_pair(&pts).is_err());
   }
 
   #[test]
@@ -44,7 +44,7 @@ mod tests {
       Point::new([19., 3.]),
     ];
     assert_eq!(
-      closest_pair(pts).unwrap(),
+      closest_pair(&pts).unwrap(),
       (Point::new([12., 12.]), Point::new([19., 3.]))
     )
   }

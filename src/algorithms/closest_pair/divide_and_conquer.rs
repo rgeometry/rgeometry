@@ -45,7 +45,7 @@ where
 {
   let n = pts.len();
   if n <= 3 {
-    naive_closest_pair(pts.to_vec())
+    naive_closest_pair(pts)
   } else {
     let median = pts.len() / 2;
     let median_x = pts[median].x_coord();
@@ -142,7 +142,7 @@ mod tests {
         .map(|_| Point::new([rng.random_range(-1000..1000), rng.random_range(-1000..1000)]))
         .collect();
       let (p1, p2) = closest_pair(&pts).unwrap();
-      let (naive1, naive2) = naive_closest_pair(pts.clone()).unwrap();
+      let (naive1, naive2) = naive_closest_pair(&pts).unwrap();
 
       assert_eq!(
         p1.squared_euclidean_distance::<i64>(&p2),
