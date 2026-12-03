@@ -1,3 +1,4 @@
+pub mod closest_pair;
 pub mod convex_hull;
 pub mod intersection;
 pub mod kernel;
@@ -11,3 +12,6 @@ pub use convex_hull::graham_scan::convex_hull;
 
 #[doc(inline)]
 pub use intersection::naive::segment_intersections;
+
+#[doc(inline)]
+pub use closest_pair::divide_and_conquer::closest_pair;
