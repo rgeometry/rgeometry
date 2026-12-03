@@ -61,6 +61,16 @@ where
     triangle.locate(pt)
   }
 
+  /// Intersects two convex polygons
+  ///
+  /// Return none if they dont overlap or only touch at an edge or vertex
+  /// # Time complexity
+  /// $O(n*m)$ n and m being the vertices
+  ///
+  pub fn intersect(&self, other: &PolygonConvex<T>) -> Option<PolygonConvex<T>> {
+    crate::algorithms::convex_polygon_intersection::sutherland_hodgman::intersect(self, other)
+  }
+
   /// Return the vertex that maximizes the dot product with `direction`.
   ///
   /// The search relies on the monotone sequence of outward-facing edge normals

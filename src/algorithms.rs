@@ -1,4 +1,5 @@
 pub mod convex_hull;
+pub mod convex_polygon_intersection;
 pub mod intersection;
 pub mod kernel;
 pub mod polygonization;
