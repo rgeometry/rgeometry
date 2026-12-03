@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["convex_hull","segment_intersections"],"mod":["convex_hull","intersection","kernel","polygonization","triangulation","visibility","zhash"]};
+window.SIDEBAR_ITEMS = {"fn":["convex_hull","segment_intersections"],"mod":["convex_hull","convex_polygon_intersection","intersection","kernel","polygonization","triangulation","visibility","zhash"]};
