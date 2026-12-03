@@ -36,6 +36,20 @@ mod tests {
   }
 
   #[test]
+  fn duplicate() {
+    let pts = vec![
+      Point::new([12., 12.]),
+      Point::new([12., 12.]),
+      Point::new([45., 7.]),
+      Point::new([19., 3.]),
+    ];
+    assert_eq!(
+      closest_pair(&pts).unwrap(),
+      (Point::new([12., 12.]), Point::new([12., 12.]))
+    )
+  }
+
+  #[test]
   fn point_set() {
     let pts = vec![
       Point::new([12., 12.]),
