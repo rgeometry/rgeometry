@@ -14,38 +14,36 @@ where
   let mut upper_chain: Vec<Point<T>> = Vec::new();
   let mut lower_chain: Vec<Point<T>> = Vec::new();
 
-  let n = pts.len();
-
-  for i in 0..n {
+  for pt1 in pts.iter() {
     let mut lower_len = lower_chain.len();
     while lower_len >= 2
       && !Point::orient(
         &lower_chain[lower_len - 2],
         &lower_chain[lower_len - 1],
-        &pts[i],
+        pt1,
       )
       .is_ccw()
     {
       lower_chain.pop();
       lower_len = lower_chain.len();
     }
-    lower_chain.push(pts[i].clone());
+    lower_chain.push(pt1.clone());
   }
 
-  for i in (0..n).rev() {
+  for pt2 in pts.iter().rev() {
     let mut upper_len = upper_chain.len();
     while upper_len >= 2
       && !Point::orient(
         &upper_chain[upper_len - 2],
         &upper_chain[upper_len - 1],
-        &pts[i],
+        pt2,
       )
       .is_ccw()
     {
       upper_chain.pop();
       upper_len = upper_chain.len();
     }
-    upper_chain.push(pts[i].clone());
+    upper_chain.push(pt2.clone());
   }
 
   upper_chain.pop();
