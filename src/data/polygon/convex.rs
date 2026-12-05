@@ -73,7 +73,7 @@ where
 
   /// Shamos's algorithm for all antipodal pairs of vertices
   /// Handle parallel sides
-  /// https://en.wikipedia.org/wiki/Rotating_calipers
+  /// <https://en.wikipedia.org/wiki/Rotating_calipers>
   ///
   /// # Time complexity
   /// $O(n)$
