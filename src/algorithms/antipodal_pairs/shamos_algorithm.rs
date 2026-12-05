@@ -172,7 +172,7 @@ mod tests {
     assert_eq!(solution, result)
   }
   #[test]
-  fn quadrelateral() {
+  fn quadrilateral() {
     let points: Vec<Point<i64>> = vec![
       Point { array: [-1, 0] },
       Point { array: [2, 0] },
