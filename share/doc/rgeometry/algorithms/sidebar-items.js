@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["closest_pair","convex_hull","segment_intersections"],"mod":["closest_pair","convex_hull","convex_polygon_intersection","intersection","kernel","polygonization","triangulation","visibility","zhash"]};
+window.SIDEBAR_ITEMS = {"fn":["closest_pair","convex_hull","get_all_antipodal_pairs","segment_intersections"],"mod":["antipodal_pairs","closest_pair","convex_hull","convex_polygon_intersection","intersection","kernel","polygonization","triangulation","visibility","zhash"]};
