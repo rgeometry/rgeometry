@@ -71,6 +71,16 @@ where
     crate::algorithms::convex_polygon_intersection::sutherland_hodgman::intersect(self, other)
   }
 
+  /// Shamos's algorithm for all antipodal pairs of vertices
+  /// Handle parallel sides
+  /// <https://en.wikipedia.org/wiki/Rotating_calipers>
+  ///
+  /// # Time complexity
+  /// $O(n)$
+  pub fn antipodal_pairs(&self) -> Vec<(Point<T>, Point<T>)> {
+    crate::algorithms::antipodal_pairs::shamos_algorithm::get_all_antipodal_pairs(self)
+  }
+
   /// Return the vertex that maximizes the dot product with `direction`.
   ///
   /// The search relies on the monotone sequence of outward-facing edge normals
