@@ -4,6 +4,7 @@ pub mod convex_hull;
 pub mod convex_polygon_intersection;
 pub mod intersection;
 pub mod kernel;
+pub mod minimum_enclosing_ball;
 pub mod polygonization;
 pub mod triangulation;
 pub mod visibility;
@@ -20,3 +21,6 @@ pub use closest_pair::divide_and_conquer::closest_pair;
 
 #[doc(inline)]
 pub use antipodal_pairs::shamos_algorithm::get_all_antipodal_pairs;
+
+#[doc(inline)]
+pub use minimum_enclosing_ball::welzl::minimum_enclosing_ball;
