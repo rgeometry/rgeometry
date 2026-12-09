@@ -203,19 +203,40 @@ impl<T> Polygon<T> {
   where
     T: PolygonScalar,
   {
-    // FIXME: Support polygons with holes.
-    assert_eq!(
-      self.rings.len(),
-      1,
-      "FIXME: Polygon::locate should support polygons with holes."
-    );
-
     let direction = Vector::unit_right();
     let ray = HalfLineSoS::new_directed(origin, &direction);
-    let mut intersections = 0;
-    for edge in self.iter_boundary_edges() {
-      if edge.contains(origin) {
+    let mut total = 0;
+    for ring in &self.rings {
+      let ring_intersections = self.locate_single_ring(ring, origin, &ray);
+      if ring_intersections == -1 {
         return PointLocation::OnBoundary;
+      }
+      total += ring_intersections;
+    }
+    if total % 2 == 0 {
+      PointLocation::Outside
+    } else {
+      PointLocation::Inside
+    }
+  }
+
+  fn locate_single_ring(
+    &self,
+    ring: &[PointId],
+    origin: &Point<T, 2>,
+    ray: &HalfLineSoS<'_, T>,
+  ) -> isize
+  where
+    T: PolygonScalar,
+  {
+    let mut intersections = 0;
+    for (i, &a) in ring.iter().enumerate() {
+      let edge = DirectedEdgeView {
+        src: self.point(a),
+        dst: self.point(ring[(i + 1) % ring.len()]),
+      };
+      if edge.contains(origin) {
+        return -1;
       }
       if let Some(Crossing(lean)) = ray.intersect(edge) {
         // Only count crossing that aren't leaning to the right.
@@ -224,11 +245,7 @@ impl<T> Polygon<T> {
         }
       }
     }
-    if intersections % 2 == 0 {
-      PointLocation::Outside
-    } else {
-      PointLocation::Inside
-    }
+    intersections
   }
 
   pub fn triangulate(
@@ -1046,18 +1063,46 @@ pub mod tests {
   // }
 
   #[test]
-  #[should_panic]
-  fn locate_feature_fixme() {
-    let mut poly: Polygon<i8> = Polygon::new(vec![
+  fn locate_with_hole() {
+    let mut poly: Polygon<i8> = Polygon::new_unchecked(vec![
       Point { array: [0, 0] },
       Point { array: [-1, 127] },
       Point { array: [-50, 48] },
-    ])
-    .expect("valid polygon");
-    // Add an hole (happens to be topologically invalid but that doesn't matter)
-    poly.rings.push(vec![PointId(0), PointId(1), PointId(2)]);
-    let origin = Point { array: [79, 108] };
-    poly.locate(&origin);
+      Point { array: [-32, 48] }, // Hole 1
+      Point { array: [-16, 32] },
+      Point { array: [-16, 80] },
+      Point { array: [-12, 60] }, // Hole 2
+      Point { array: [-12, 52] },
+      Point { array: [-4, 53] },
+      Point { array: [-4, 60] },
+    ]);
+    poly.rings = vec![
+      vec![PointId(0), PointId(1), PointId(2)],
+      vec![PointId(3), PointId(4), PointId(5)],
+      vec![PointId(6), PointId(7), PointId(8), PointId(9)],
+    ];
+    let origins = [
+      ([-4, 84], PointLocation::Inside),
+      ([-12, 96], PointLocation::Inside),
+      ([-28, 68], PointLocation::Inside),
+      ([-24, 52], PointLocation::Outside),    // in hole 1
+      ([-8, 56], PointLocation::Outside),     // in hole 2
+      ([-20, 44], PointLocation::Outside),    // in hole 1
+      ([-14, 58], PointLocation::Inside),     // between the holes
+      ([-8, 16], PointLocation::Inside),      // below the holes
+      ([-42, 48], PointLocation::Inside),     // ray passes through hole 1's vertex (-32, 48)
+      ([-4, 57], PointLocation::OnBoundary),  // hole 2 right edge
+      ([-12, 54], PointLocation::OnBoundary), // hole 2 left edge
+      ([26, 60], PointLocation::Outside),     // right of the triangle
+    ];
+    for (array, solution) in origins {
+      assert_eq!(
+        poly.locate(&Point { array }),
+        solution,
+        "Point {:?} was in the wrong place",
+        array
+      );
+    }
   }
 
   #[test]
