@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Added 
+- [#253](https://github.com/rgeometry/rgeometry/pull/253) Added minimum enclosing ball using a modified Welzl's algorithm 
+- [#252](https://github.com/rgeometry/rgeometry/pull/252) Added rotating calipers (Shamos's algorithm) for antipodal pairs of convex polygons 
+- [#251](https://github.com/rgeometry/rgeometry/pull/251) Added monotone chain convex hull 
+- [#250](https://github.com/rgeometry/rgeometry/pull/250) Added divide-and-conquer closest pair of points 
+- [#249](https://github.com/rgeometry/rgeometry/pull/249) Added Sutherland–Hodgman clipping for convex polygon intersection
+
 ### Added
 - [#239](https://github.com/rgeometry/rgeometry/pull/239) Chan's convex hull algorithm
 
