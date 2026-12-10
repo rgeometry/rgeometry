@@ -50,7 +50,7 @@ name = "convex_polygon"
 
 [[bench]]
 harness = false
-name = "graham_scan"
+name = "convex_hulls"
 
 [[bench]]
 harness = false
