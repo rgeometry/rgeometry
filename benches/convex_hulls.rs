@@ -1,5 +1,5 @@
-///! This was partially generated with claude
-///! It was trimmed to the bare bone essentials by a human
+//! This was partially generated with claude
+//! It was trimmed to the bare bone essentials by a human
 use rand::rngs::SmallRng;
 use rand::{Rng, SeedableRng};
 use rgeometry::algorithms::convex_hull::{chan, gift_wrapping, graham_scan, quick_hull};
