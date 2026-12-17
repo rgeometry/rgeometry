@@ -81,6 +81,26 @@ where
     crate::algorithms::antipodal_pairs::shamos_algorithm::get_all_antipodal_pairs(self)
   }
 
+  /// Gives the two vertices of the convex polygon that are the furthest apart.
+  ///
+  /// The width and height have to fit in F, to be safe always do one size
+  /// Bigger than the input
+  ///
+  /// # Time complexity
+  /// $O(n)$
+  pub fn diameter<F>(&self) -> (Point<T>, Point<T>)
+  where
+    T: Into<F>,
+    F: PolygonScalar,
+  {
+    let origin = [F::from_constant(0), F::from_constant(0)];
+    let shift_to_origin = |p: &Point<T>, q: &Point<T>| (q.cast::<F>() - p.cast::<F>()).0;
+    self
+      .antipodal_pairs()
+      .into_iter()
+      .max_by(|(p, q), (r, s)| F::cmp_dist(&origin, &shift_to_origin(p, q), &shift_to_origin(r, s)))
+      .expect("all convex polygons have antipodal pairs")
+  }
   /// Return the vertex that maximizes the dot product with `direction`.
   ///
   /// The search relies on the monotone sequence of outward-facing edge normals
@@ -551,5 +571,35 @@ mod tests {
       .max_by(|a, b| direction.cmp_along(a.point(), b.point()))
       .unwrap();
     assert_eq!(cursor.point(), expected.point());
+  }
+
+  #[test]
+  fn diameter_triangle() {
+    let poly = PolygonConvex::new_unchecked(Polygon::new_unchecked(vec![
+      Point::new([0, 0]),
+      Point::new([3, 0]),
+      Point::new([0, 4]),
+    ]));
+    let (p, q) = poly.diameter::<i64>();
+    assert_eq!(p.squared_euclidean_distance::<i64>(&q), 25);
+  }
+
+  #[test]
+  fn diameter_matches_naive() {
+    let mut rng = SmallRng::seed_from_u64(637);
+    for _ in 0..100 {
+      let n = rng.random_range(3..100);
+      let polygon: PolygonConvex<i16> = PolygonConvex::random(n, &mut rng);
+
+      let mut expected = 0;
+      for a in polygon.iter() {
+        for b in polygon.iter() {
+          expected = expected.max(a.squared_euclidean_distance::<i64>(b));
+        }
+      }
+
+      let (p, q) = polygon.diameter::<i32>();
+      assert_eq!(p.squared_euclidean_distance::<i64>(&q), expected);
+    }
   }
 }
