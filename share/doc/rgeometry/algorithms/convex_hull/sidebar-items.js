@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["chan","gift_wrapping","graham_scan","melkman","quick_hull"]};
+window.SIDEBAR_ITEMS = {"mod":["chan","gift_wrapping","graham_scan","melkman","monotone_chain"]};
