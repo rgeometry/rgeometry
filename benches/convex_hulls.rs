@@ -2,7 +2,7 @@
 //! It was trimmed to the bare bone essentials by a human
 use rand::rngs::SmallRng;
 use rand::{Rng, SeedableRng};
-use rgeometry::algorithms::convex_hull::{chan, gift_wrapping, graham_scan, quick_hull};
+use rgeometry::algorithms::convex_hull::{chan, gift_wrapping, graham_scan, monotone_chain};
 use rgeometry::data::Point;
 use std::time::Instant;
 
@@ -10,7 +10,7 @@ fn main() {
   let mut rng = SmallRng::seed_from_u64(637);
   let algorithms = [
     graham_scan::convex_hull as fn(_) -> _,
-    quick_hull::convex_hull,
+    monotone_chain::convex_hull,
     chan::convex_hull,
     gift_wrapping::convex_hull,
   ];
