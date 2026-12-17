@@ -118,12 +118,12 @@ fn make_ccw<T: PolygonScalar>(
 /// Make edge a-b legal, where (a, b, p) is a triangle and p is the point just inserted.
 /// If a-b gets flipped, the two edges now facing p (a-d and d-b) are checked too.
 fn legalize<T: PolygonScalar>(tris: &mut [Tri], pts: &[Point<T>], a: usize, b: usize, p: usize) {
-  if let Some(d) = vertex_across(tris, a, b) {
-    if !is_legal(pts, a, b, p, d) {
-      flip(tris, a, b, p, d);
-      legalize(tris, pts, a, d, p);
-      legalize(tris, pts, d, b, p);
-    }
+  if let Some(d) = vertex_across(tris, a, b)
+    && !is_legal(pts, a, b, p, d)
+  {
+    flip(tris, a, b, p, d);
+    legalize(tris, pts, a, d, p);
+    legalize(tris, pts, d, b, p);
   }
 }
 
