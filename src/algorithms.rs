@@ -2,6 +2,7 @@ pub mod antipodal_pairs;
 pub mod closest_pair;
 pub mod convex_hull;
 pub mod convex_polygon_intersection;
+pub mod delaunay;
 pub mod intersection;
 pub mod kernel;
 pub mod minimum_enclosing_ball;
@@ -24,3 +25,6 @@ pub use antipodal_pairs::shamos_algorithm::get_all_antipodal_pairs;
 
 #[doc(inline)]
 pub use minimum_enclosing_ball::welzl::minimum_enclosing_ball;
+
+#[doc(inline)]
+pub use delaunay::incremental::delaunay;
