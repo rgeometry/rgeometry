@@ -1,3 +1,4 @@
+pub mod delaunay_dcel;
 mod directed_edge;
 mod intersection_set;
 mod line;
@@ -7,6 +8,7 @@ pub mod polygon;
 mod triangle;
 mod vector;
 
+pub use delaunay_dcel::*;
 pub use directed_edge::*;
 pub use intersection_set::*;
 pub use line::*;
