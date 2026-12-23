@@ -8,7 +8,7 @@ use std::time::Instant;
 fn main() {
   let mut rng = SmallRng::seed_from_u64(637);
   println!("Median time over 10 runs, in milliseconds (ms)");
-  println!("{:>8} {:>10}", "n", "random");
+  println!("{:>8} {:>10}", "n", "time");
 
   for exp in 4..=20 {
     let n = 2_usize.pow(exp);
