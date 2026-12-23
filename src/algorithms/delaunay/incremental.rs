@@ -25,11 +25,28 @@ fn in_circle<T: PolygonScalar>(t: &DelaunayDcel<T>, e: HalfEdgeId, p: VertexId) 
     return t.in_triangle(t.face(e), p);
   }
 
-  // real triangle
+  // Real triangle
   let a = t.point(t.origin(e));
   let b = t.point(t.origin(t.next(e)));
   let c = t.point(t.origin(t.prev(e)));
   T::incircle(&a.array, &b.array, &c.array, &p.array) == Ordering::Greater
+}
+
+/// Reorder the points so that each one is close to the next one inserted
+fn sort_nearby<T: PolygonScalar>(pts: &[Point<T>], indexes: &mut [usize], axis: usize) {
+  if indexes.len() < 2 {
+    return;
+  }
+  let mid = indexes.len() / 2;
+
+  // Split around a pivot
+  indexes.select_nth_unstable_by(mid, |&i, &j| {
+    pts[i].array[axis].total_cmp(&pts[j].array[axis])
+  });
+
+  let (left, right) = indexes.split_at_mut(mid);
+  sort_nearby(pts, left, 1 - axis);
+  sort_nearby(pts, right, 1 - axis);
 }
 
 pub fn delaunay<T>(pts: &[Point<T>]) -> Result<Vec<[usize; 3]>, Error>
@@ -51,11 +68,16 @@ where
 
   let mut t = DelaunayDcel::from_triangle([pts[0].clone(), pts[1].clone(), pts[c].clone()])?;
 
-  // point_ids are the vertex indexes
+  // Point_ids are the vertex indexes
   let mut point_ids = vec![0, 1, c];
   let mut f = FaceId(0);
 
-  for (i, point) in pts.iter().enumerate() {
+  // Put the points in a nice order for insertion
+  let mut indexes: Vec<usize> = (0..pts.len()).collect();
+  sort_nearby(pts, &mut indexes, 0);
+
+  for i in indexes {
+    let point = &pts[i];
     // Don't insert a point in the first triangle
     if i == 0 || i == 1 || i == c {
       continue;
