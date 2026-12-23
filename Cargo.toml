@@ -56,6 +56,10 @@ name = "convex_hulls"
 harness = false
 name = "two_opt"
 
+[[bench]]
+harness = false
+name = "delaunay"
+
 [profile.release]
 overflow-checks = true
 
