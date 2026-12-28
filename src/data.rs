@@ -1,6 +1,7 @@
 pub mod delaunay_dcel;
 mod directed_edge;
 mod intersection_set;
+mod kd_tree;
 mod line;
 mod line_segment;
 pub(crate) mod point;
@@ -11,6 +12,7 @@ mod vector;
 pub use delaunay_dcel::*;
 pub use directed_edge::*;
 pub use intersection_set::*;
+pub use kd_tree::*;
 pub use line::*;
 pub use line_segment::*;
 pub use triangle::*;
