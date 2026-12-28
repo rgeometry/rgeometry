@@ -2,8 +2,10 @@
 
 ## [Unreleased]
 
+## [0.13.0] 2026-12-28
+
 ### Added
-- [#265](https://github.com/rgeometry/rgeometry/pull/NUMBER) Added a balanced k-d tree with nearest neighbor and box search
+- [#265](https://github.com/rgeometry/rgeometry/pull/265) Added a balanced k-d tree with nearest neighbor and box search
 - [#260](https://github.com/rgeometry/rgeometry/pull/260), [#261](https://github.com/rgeometry/rgeometry/pull/261), [#262](https://github.com/rgeometry/rgeometry/pull/262) Added Delaunay triangulation for point sets
 - [#259](https://github.com/rgeometry/rgeometry/pull/259) Added diameter for convex polygons
 - [#253](https://github.com/rgeometry/rgeometry/pull/253) Added minimum enclosing ball using a modified Welzl's algorithm
