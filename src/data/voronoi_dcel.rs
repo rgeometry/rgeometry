@@ -2,6 +2,11 @@
 //!
 //! Each site has a cell that represents the points closer to it
 //! than to any other site.
+//!
+//! Vertices are rounded they are f64, i64 does not work yet
+//! Because I can't convert it exactly to f64 without loss
+//! Match cells to points where cell i is points i
+//! If all the points are in a line it breaks
 
 use crate::PolygonScalar;
 use crate::data::dcel::{Dcel, Face, FaceId, HalfEdgeId, Vertex, VertexId};
@@ -198,6 +203,20 @@ mod tests {
   }
 
   #[test]
+  fn circumcenter_of_a_huge_triangle() {
+    let t = DelaunayDcel::from_triangle([
+      Point::new([0.0, 0.0]),
+      Point::new([2e150, 0.0]),
+      Point::new([0.0, 2e150]),
+    ])
+    .unwrap();
+    assert_eq!(
+      VoronoiDcel::circumcenter(&t, FaceId(0)),
+      Point::new([1e150, 1e150])
+    );
+  }
+
+  #[test]
   fn circumcenter_clockwise() {
     let t =
       DelaunayDcel::from_triangle([Point::new([0, 0]), Point::new([0, 4]), Point::new([2, 1])])
@@ -360,5 +379,17 @@ mod tests {
   fn sites_on_a_line() {
     let pts = [[128, 640], [192, 640], [256, 640], [320, 640]].map(Point::new);
     assert_eq!(voronoi(&pts).unwrap_err(), Error::CoLinearViolation);
+  }
+
+  #[test]
+  fn cells_are_in_order() {
+    let pts = [[0, 0], [2, 0], [2, 2], [0, 2], [1, 1]].map(Point::new);
+    let v = voronoi(&pts).unwrap();
+
+    let cells = v.cells();
+    assert_eq!(cells.len(), 5);
+    for (i, cell) in cells.iter().enumerate() {
+      assert_eq!(*cell, v.cell(FaceId(i)));
+    }
   }
 }
