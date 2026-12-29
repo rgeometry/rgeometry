@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+- [#271](https://github.com/rgeometry/rgeometry/pull/271) Added a Voronoi demo
+- [#270](https://github.com/rgeometry/rgeometry/pull/270) Added a Delaunay demo for point sets
+- [#269](https://github.com/rgeometry/rgeometry/pull/269) Added Voronoi diagrams
+
+### Changed
+- [#268](https://github.com/rgeometry/rgeometry/pull/268) Extracted a generic `Dcel` from `DelaunayDcel`
+
 ## [0.13.0] 2026-12-28
 
 ### Added
