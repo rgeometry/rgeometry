@@ -9,6 +9,7 @@ pub mod minimum_enclosing_ball;
 pub mod polygonization;
 pub mod triangulation;
 pub mod visibility;
+pub mod voronoi;
 pub mod zhash;
 
 #[doc(inline)]
@@ -28,3 +29,6 @@ pub use minimum_enclosing_ball::welzl::minimum_enclosing_ball;
 
 #[doc(inline)]
 pub use delaunay::incremental::delaunay;
+
+#[doc(inline)]
+pub use voronoi::from_delaunay::voronoi;

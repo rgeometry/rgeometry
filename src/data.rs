@@ -9,6 +9,7 @@ pub(crate) mod point;
 pub mod polygon;
 mod triangle;
 mod vector;
+pub mod voronoi_dcel;
 
 pub use dcel::*;
 pub use delaunay_dcel::*;
@@ -18,6 +19,7 @@ pub use kd_tree::*;
 pub use line::*;
 pub use line_segment::*;
 pub use triangle::*;
+pub use voronoi_dcel::*;
 
 // pub use crate::polygon::EdgeIter as testing;
 

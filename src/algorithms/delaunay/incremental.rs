@@ -53,6 +53,21 @@ pub fn delaunay<T>(pts: &[Point<T>]) -> Result<Vec<[usize; 3]>, Error>
 where
   T: PolygonScalar,
 {
+  let (t, point_ids) = delaunay_dcel(pts)?;
+  Ok(
+    t.triangles()
+      .into_iter()
+      .map(|corners| corners.map(|v| point_ids[v.0]))
+      .collect(),
+  )
+}
+
+/// The triangulation as a DCEL, and which point each vertex is
+/// Vertex i is pts[point_ids[i]]
+pub(crate) fn delaunay_dcel<T>(pts: &[Point<T>]) -> Result<(DelaunayDcel<T>, Vec<usize>), Error>
+where
+  T: PolygonScalar,
+{
   if pts.len() < 3 {
     return Err(Error::InsufficientVertices);
   }
@@ -94,12 +109,7 @@ where
     }
   }
 
-  Ok(
-    t.triangles()
-      .into_iter()
-      .map(|corners| corners.map(|v| point_ids[v.0]))
-      .collect(),
-  )
+  Ok((t, point_ids))
 }
 
 #[cfg(test)]
