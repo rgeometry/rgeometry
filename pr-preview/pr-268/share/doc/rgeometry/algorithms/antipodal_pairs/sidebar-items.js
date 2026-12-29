@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["naive","shamos_algorithm"]};
