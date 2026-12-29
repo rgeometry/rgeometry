@@ -261,6 +261,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "delaunay_points"
+version = "0.0.0"
+dependencies = [
+ "rgeometry",
+ "rgeometry-wasm",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
 name = "derive-ex"
 version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
