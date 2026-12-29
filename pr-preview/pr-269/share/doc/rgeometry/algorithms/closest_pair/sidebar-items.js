@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["divide_and_conquer","naive"]};
