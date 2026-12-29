@@ -4,6 +4,7 @@ members = [
   "rgeometry-wasm",
   "demos/convex_hull",
   "demos/delaunay",
+  "demos/delaunay_points",
   "demos/earclip",
   "demos/kernel",
   "demos/melkman",

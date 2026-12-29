@@ -26,6 +26,7 @@
 //! - [Melkman's Algorithm](../../../melkman.html) - Online convex hull for simple polylines
 //! - [Ear Clipping](../../../earclip.html) - Polygon triangulation
 //! - [Constrained Delaunay](../../../delaunay.html) - Ear-clipping plus Lawson flips
+//! - [Delaunay](../../../delaunay_points.html) - Delaunay triangulation of a set of points
 //! - [Two-Opt](../../../two_opt.html) - Polygonization heuristic
 //! - [Random Convex](../../../random_convex.html) - Convex polygon generation
 //! - [Random Monotone](../../../random_monotone.html) - Monotone polygon generation
