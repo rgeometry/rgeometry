@@ -30,6 +30,7 @@
 //! - [Two-Opt](../../../two_opt.html) - Polygonization heuristic
 //! - [Random Convex](../../../random_convex.html) - Convex polygon generation
 //! - [Random Monotone](../../../random_monotone.html) - Monotone polygon generation
+//! - [Voronoi](../../../voronoi.html) - Voronoi diagram of a set of points
 //!
 //! # Caveats
 //!

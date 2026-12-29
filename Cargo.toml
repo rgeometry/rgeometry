@@ -12,6 +12,7 @@ members = [
   "demos/random_monotone",
   "demos/two_opt",
   "demos/visibility",
+  "demos/voronoi",
 ]
 resolver = "2"
 
