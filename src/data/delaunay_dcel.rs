@@ -94,7 +94,7 @@ impl<T> DelaunayDcel<T> {
   }
 
   /// The real edge of a ghost triangle, the one that doesn't touch the ghost vertex
-  fn hull_edge(&self, f: FaceId) -> HalfEdgeId {
+  pub(crate) fn hull_edge(&self, f: FaceId) -> HalfEdgeId {
     let e = self.faces[f.0].edge;
     [e, self.next(e), self.prev(e)]
       .into_iter()

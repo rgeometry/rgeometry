@@ -2,9 +2,9 @@ use crate::PolygonScalar;
 use crate::algorithms::delaunay::naive::delaunay;
 use crate::data::{DelaunayDcel, FaceId, Point, Vector, VertexPosition, VoronoiDcel};
 
-///! The corners of each cell, ccw. Slow, for testing
-///! Includes the corners at infinity
-///! Assumes no three sites on a line and
+/// The corners of each cell, ccw. Slow, for testing
+/// Includes the corners at infinity
+/// Assumes no three sites on a line and
 pub fn voronoi<T>(pts: &[Point<T>]) -> Vec<Vec<VertexPosition>>
 where
   T: PolygonScalar + Into<f64>,
