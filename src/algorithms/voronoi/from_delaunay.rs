@@ -3,7 +3,7 @@ use crate::data::{Point, VoronoiDcel};
 use crate::{Error, PolygonScalar};
 
 /// The Voronoi diagram of the points
-/// Face i is the cell of pts[i]
+/// Face `i` is the cell of `pts[i]`
 pub fn voronoi<T>(pts: &[Point<T>]) -> Result<VoronoiDcel, Error>
 where
   T: PolygonScalar + Into<f64>,

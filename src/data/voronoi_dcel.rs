@@ -6,7 +6,7 @@
 //! Vertices are rounded they are f64, i64 does not work yet
 //! Because I can't convert it exactly to f64 without loss
 //! Match cells to points where cell i is points i
-//! If all the points are in a line it breaks
+//! If all the points are in a line it returns an error
 
 use crate::PolygonScalar;
 use crate::data::dcel::{Dcel, Face, FaceId, HalfEdgeId, Vertex, VertexId};
