@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"struct":["DelaunayDcel","FaceId","HalfEdgeId","VertexId"]};
+window.SIDEBAR_ITEMS = {"type":["DelaunayDcel"]};
