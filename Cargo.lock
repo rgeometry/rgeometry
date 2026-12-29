@@ -1037,6 +1037,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "voronoi"
+version = "0.0.0"
+dependencies = [
+ "rgeometry",
+ "rgeometry-wasm",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
 name = "wait-timeout"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
