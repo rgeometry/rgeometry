@@ -1,80 +1,12 @@
+use crate::data::dcel::{Dcel, Face, HalfEdge, Vertex};
 use crate::data::{Point, PointLocation, TriangleView};
 use crate::{Error, Orientation, PolygonScalar};
 
-//Structures-------------------------------------------------------
+pub use crate::data::dcel::{FaceId, HalfEdgeId, VertexId};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-/// Identifies a vertex
-pub struct VertexId(pub(crate) usize);
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-/// Identifies a half-edge, a directed edge
-pub struct HalfEdgeId(pub(crate) usize);
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-/// Identifies a face. A face is a real triangle or a ghost triangle
-pub struct FaceId(pub(crate) usize);
-
-#[derive(Debug, Clone)]
-struct Vertex<T> {
-  point: Point<T>,
-  edge: HalfEdgeId,
-}
-
-#[derive(Debug, Clone, Copy)]
-struct HalfEdge {
-  origin: VertexId,
-  twin: HalfEdgeId,
-  next: HalfEdgeId,
-  prev: HalfEdgeId,
-  face: FaceId,
-}
-
-#[derive(Debug, Clone, Copy)]
-struct Face {
-  edge: HalfEdgeId,
-}
-
-#[derive(Debug, Clone)]
 /// A Delaunay triangulation stored as a DCEL
 /// Ghost triangles surround the outside
-pub struct DelaunayDcel<T> {
-  vertices: Vec<Vertex<T>>,
-  half_edges: Vec<HalfEdge>,
-  faces: Vec<Face>,
-}
-
-//Implementations---------------------------------------------------------
-
-impl<T> Vertex<T> {
-  fn new(point: Point<T>, edge: HalfEdgeId) -> Vertex<T> {
-    Vertex { point, edge }
-  }
-}
-
-impl HalfEdge {
-  fn new(
-    origin: VertexId,
-    twin: HalfEdgeId,
-    next: HalfEdgeId,
-    prev: HalfEdgeId,
-    face: FaceId,
-  ) -> HalfEdge {
-    HalfEdge {
-      origin,
-      twin,
-      next,
-      prev,
-      face,
-    }
-  }
-}
-
-impl Face {
-  fn new(edge: HalfEdgeId) -> Face {
-    Face { edge }
-  }
-}
+pub type DelaunayDcel<T> = Dcel<Point<T>>;
 
 //DCEL Implementation---------------------------------------------------
 
@@ -139,42 +71,10 @@ impl<T> DelaunayDcel<T> {
 
   //Getters -----------------------------------------------------------
 
-  /// The vertex the half-edge starts at. Can be a ghost vertex
-  /// Ghost vertices are at infinity
-  pub fn origin(&self, e: HalfEdgeId) -> VertexId {
-    self.half_edges[e.0].origin
-  }
-
-  /// The same edge in the other direction
-  pub fn twin(&self, e: HalfEdgeId) -> HalfEdgeId {
-    self.half_edges[e.0].twin
-  }
-
-  /// The next half-edge ccw around the same face
-  pub fn next(&self, e: HalfEdgeId) -> HalfEdgeId {
-    self.half_edges[e.0].next
-  }
-
-  /// The previous half-edge ccw around the same face
-  pub fn prev(&self, e: HalfEdgeId) -> HalfEdgeId {
-    self.half_edges[e.0].prev
-  }
-
-  /// The face the half-edge belongs to
-  pub fn face(&self, e: HalfEdgeId) -> FaceId {
-    self.half_edges[e.0].face
-  }
-
-  /// The vertex the half-edge ends at. Can be a ghost vertex
-  /// Ghost vertices are at infinity
-  pub fn destination(&self, e: HalfEdgeId) -> VertexId {
-    self.origin(self.twin(e))
-  }
-
   /// The position of a vertex. Panics if it's a ghost vertex
   pub fn point(&self, v: VertexId) -> &Point<T> {
     assert_ne!(v, Self::GHOST, "the ghost vertex has no point");
-    &self.vertices[v.0].point
+    &self.vertices[v.0].data
   }
 
   /// The real triangles, each as its three corners
@@ -273,10 +173,7 @@ impl<T> DelaunayDcel<T> {
   where
     T: PolygonScalar,
   {
-    //Every faces edge agrees that it is on that face
-    for (i, face) in self.faces.iter().enumerate() {
-      assert_eq!(self.face(face.edge), FaceId(i), "edge of face {i}");
-    }
+    self.assert_valid_dcel();
 
     //Internal faces are CCW
     for i in 0..self.faces.len() {
@@ -285,33 +182,9 @@ impl<T> DelaunayDcel<T> {
       }
     }
 
-    //Every half-edge]s origin agrees that it is on that half-edge
-    for (i, vertex) in self.vertices.iter().enumerate() {
-      assert_eq!(self.origin(vertex.edge), VertexId(i), "edge of vertex {i}");
-    }
     for i in 0..self.half_edges.len() {
       let e = HalfEdgeId(i);
 
-      //Half-edge properties
-      assert_ne!(self.twin(e), e, "{e:?} is its own twin");
-      assert_eq!(self.twin(self.twin(e)), e, "twin of twin of {e:?}");
-      assert_eq!(self.next(self.prev(e)), e, "next of prev of {e:?}");
-      assert_eq!(self.prev(self.next(e)), e, "prev of next of {e:?}");
-      assert_ne!(
-        self.origin(e),
-        self.destination(e),
-        "{e:?} starts and ends at the same vertex"
-      );
-      assert_eq!(
-        self.origin(self.next(e)),
-        self.destination(e),
-        "{e:?} and the edge after it aren't connected"
-      );
-      assert_eq!(
-        self.face(self.next(e)),
-        self.face(e),
-        "{e:?} and its next have different faces"
-      );
       // Going around three times should bring you back to the start
       assert_eq!(
         self.next(self.next(self.next(e))),
